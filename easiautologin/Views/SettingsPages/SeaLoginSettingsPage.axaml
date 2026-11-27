@@ -1,0 +1,233 @@
+<ci:SettingsPageBase x:Class="easiautologin.Views.SettingsPages.SeaLoginSettingsPage"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                     xmlns:fa="using:FluentAvalonia.UI.Controls">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Classes="settings-container">
+            <TextBlock Text="自动登录希沃白板"
+                       FontSize="20"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="ClassIsland 将在上课前指定的时间，使用对应任课老师的账号自动登录希沃白板。"
+                       TextWrapping="Wrap"
+                       Opacity="0.7"
+                       Margin="0 0 0 8" />
+
+            <Border Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                    BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="提前登录时间"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="在上课前多少分钟开始登录"
+                                       FontSize="12"
+                                       Opacity="0.65"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center">
+                            <fa:NumberBox Width="120"
+                                          Minimum="0"
+                                          Maximum="120"
+                                          SpinButtonPlacementMode="Compact"
+                                          Value="{Binding Settings.AdvanceMinutes, Mode=TwoWay}" />
+                            <TextBlock Text="分钟"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="等待启动时间"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="希沃白板从启动页到登录界面所需的时间"
+                                       FontSize="12"
+                                       Opacity="0.65"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center">
+                            <fa:NumberBox Width="120"
+                                          Minimum="0"
+                                          Maximum="300"
+                                          SpinButtonPlacementMode="Compact"
+                                          Value="{Binding Settings.SeaStartupWaitSeconds, Mode=TwoWay}" />
+                            <TextBlock Text="秒"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="教师账号"
+                       FontWeight="SemiBold"
+                       Margin="0 12 0 0" />
+            <TextBlock Text="科目读取自 ClassIsland 课表，无需手动输入。"
+                       FontSize="12"
+                       Opacity="0.65" />
+
+            <Border Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                    BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="2*,2*,2*,Auto,Auto">
+                        <TextBlock Text="科目"
+                                   FontSize="12"
+                                   Opacity="0.65"
+                                   Margin="12 0 0 0" />
+                        <TextBlock Grid.Column="1"
+                                   Text="电话号码"
+                                   FontSize="12"
+                                   Opacity="0.65"
+                                   Margin="12 0 0 0" />
+                        <TextBlock Grid.Column="2"
+                                   Text="密码"
+                                   FontSize="12"
+                                   Opacity="0.65"
+                                   Margin="12 0 0 0" />
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Settings.Accounts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="2*,2*,2*,Auto,Auto" Margin="0 2">
+                                    <ComboBox ItemsSource="{Binding AvailableSubjects}"
+                                              SelectedItem="{Binding SelectedSubject, Mode=TwoWay}"
+                                              HorizontalAlignment="Stretch">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                    <TextBox Grid.Column="1"
+                                             Text="{Binding Phone, Mode=TwoWay}"
+                                             Watermark="电话号码"
+                                             Margin="12 0 0 0" />
+                                    <TextBox Grid.Column="2"
+                                             Text="{Binding Password, Mode=TwoWay}"
+                                             Watermark="密码"
+                                             PasswordChar="●"
+                                             Margin="12 0 0 0" />
+                                    <Button Grid.Column="3"
+                                            Content="立即登录"
+                                            Click="SeaLoginNowButton_OnClick"
+                                            Margin="12 0 0 0" />
+                                    <Button Grid.Column="4"
+                                            Content="删除"
+                                            Click="RemoveAccountButton_OnClick"
+                                            Margin="12 0 0 0" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button Content="添加账号"
+                            Click="AddAccountButton_OnClick"
+                            HorizontalAlignment="Left"
+                            Margin="0 4 0 0" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="自动登录班级优化大师"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Margin="0 16 0 0" />
+            <TextBlock Text="ClassIsland 启动后，在指定时间使用下面的账号自动登录班级优化大师。"
+                       TextWrapping="Wrap"
+                       Opacity="0.7"
+                       Margin="0 0 0 8" />
+
+            <Border Background="{DynamicResource SolidBackgroundFillColorTertiaryBrush}"
+                    BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="开机登录时间"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="ClassIsland 启动后多少分钟自动登录，-1 表示不启用"
+                                       FontSize="12"
+                                       Opacity="0.65"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center">
+                            <fa:NumberBox Width="120"
+                                          Minimum="-1"
+                                          Maximum="1440"
+                                          SpinButtonPlacementMode="Compact"
+                                          Value="{Binding Settings.ClassOptimizer.StartupLoginDelayMinutes, Mode=TwoWay}" />
+                            <TextBlock Text="分钟"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="等待启动时间"
+                                       FontWeight="SemiBold" />
+                            <TextBlock Text="班级优化大师从启动页到登录界面所需的时间"
+                                       FontSize="12"
+                                       Opacity="0.65"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center">
+                            <fa:NumberBox Width="120"
+                                          Minimum="0"
+                                          Maximum="300"
+                                          SpinButtonPlacementMode="Compact"
+                                          Value="{Binding Settings.ClassOptimizer.StartupWaitSeconds, Mode=TwoWay}" />
+                            <TextBlock Text="秒"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <Grid ColumnDefinitions="2*,2*,Auto">
+                            <TextBlock Text="电话号码"
+                                       FontSize="12"
+                                       Opacity="0.65"
+                                       Margin="12 0 0 0" />
+                            <TextBlock Grid.Column="1"
+                                       Text="密码"
+                                       FontSize="12"
+                                       Opacity="0.65"
+                                       Margin="12 0 0 0" />
+                        </Grid>
+                        <Grid ColumnDefinitions="2*,2*,Auto">
+                            <TextBox Text="{Binding Settings.ClassOptimizer.Phone, Mode=TwoWay}"
+                                     Watermark="电话号码" />
+                            <TextBox Grid.Column="1"
+                                     Text="{Binding Settings.ClassOptimizer.Password, Mode=TwoWay}"
+                                     Watermark="密码"
+                                     PasswordChar="●"
+                                     Margin="12 0 0 0" />
+                            <Button Grid.Column="2"
+                                    Content="立即登录"
+                                    Click="ClassOptimizerLoginNowButton_OnClick"
+                                    Margin="12 0 0 0" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</ci:SettingsPageBase>
